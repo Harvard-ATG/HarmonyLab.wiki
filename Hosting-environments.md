@@ -1,3 +1,7 @@
+## Standard Django Deployment
+
+[Read the django docs](https://docs.djangoproject.com/en/1.6/howto/deployment/) to deploy django with a standard WSGI environment. This is the preferred method of deployment. If you need to deploy the application to a shared hosting environment, see the section below.
+
 ## Shared Hosting
 
 This page describes the steps necessary to run [Harmony Lab](https://github.com/Harvard-ATG/HarmonyLab) as a CGI in a shared hosting environment. It is based on [this blog post about running django as a CGI](http://joemaller.com/1467/django-via-cgi-on-shared-hosting/).
