@@ -1,4 +1,4 @@
-### Shared Hosting
+## Shared Hosting
 
 This page describes the steps necessary to run [Harmony Lab](https://github.com/Harvard-ATG/HarmonyLab) as a CGI in a shared hosting environment. It is based on [this blog post about running django as a CGI](http://joemaller.com/1467/django-via-cgi-on-shared-hosting/).
 
