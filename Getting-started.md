@@ -12,11 +12,3 @@ $ ./manage.py syncdb
 $ ./manage.py runserver
 ```
 You should now be able to run the application on your localhost at ```http://127.0.0.1:8000```. 
-
-## Using the Application
-
-### User Interface
-
-### Keyboard Shortcuts
-
-### Example Uses
