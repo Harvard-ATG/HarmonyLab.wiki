@@ -50,8 +50,8 @@ JS-based config files are used extensively to define general settings, keyboard 
 
 The application makes heavy use of custom events. For example, events are triggered when a MIDI note is played on the keyboard, a key is clicked on the on-screen keyboard, a keyboard shortcut is triggered, a UI setting is changed, etc. Every component inherits the ability to trigger and listen for events. In fact, there are two ways to communicate with other components:
 
-# Trigger/Bind events locally on the component itself
-# Broadcast/Subscribe events globally
+1. Trigger/Bind events locally on the component itself
+2. Broadcast/Subscribe events globally
 
 The first option is for events that are more localized. Events that are considered "global" events and may be of interest to many components throughout the component hierarchy. These global events can be broadcasted using the second option, which means that any component can subscribe to that event. This is a shortcut in the sense that events could bubble up and down through the component hierarchy using option #1, but since minimizing real-time latency (or perceived latency) is important, careful use of option #2 can improve performance.
 
