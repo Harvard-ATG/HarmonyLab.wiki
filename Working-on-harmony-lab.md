@@ -2,7 +2,7 @@
 
 - The app is written in Python and Javascript. Python on the backend (Django) and Javascript on the frontend.
 - The javascript is loosely organized into modules via [requirejs](http://requirejs.org/). 
-- The [Vex Flow](http://www.vexflow.com/) javascript library is used *extensively* to render musical notation. **Important**:  the Vex Flow library has been [forked and modified](https://github.com/arthurian/vexflow) for this project in order to implement a number of features, but most importantly, the ability to set the color of individual notes and accidentals. 
+- The [Vex Flow](http://www.vexflow.com/) javascript library is used *extensively* to render musical notation. **Important**:  the Vex Flow library has been [forked and modified](https://github.com/arthurian/vexflow) for this project in order to implement a number of features, but most importantly, the ability to set the color of individual notes and accidentals.
 
 ## Directory Structure
 
@@ -34,6 +34,27 @@
 - Requirejs configuration is defined in `harmony/settings/common.py` under the name `REQUIREJS_CONFIG`. This config is passed into the `harmony/templates/base.html` template to configure requirejs. Note that this configuration can be modified on a per-environment basis. So for example, in development you want each file to be loaded separately for debugging purposes, however in production, you would prefer for a single minified and compressed file to be loaded. That can all be defined in the settings.py files.
 
 ## How it Works
+
+### General
+
+While the backend is Python and Django, the bulk of the application is javascript, which handles MIDI input from the Jazz MIDI browser plugin, renders music and analysis on the screen, and responds to browser input events that may output MIDI sounds or change application settings.
+
+The application supports two modes: "play" and "exercise" mode. Play mode is intended to be an unstructured environment (i.e. lab) for experimentation and analysis of what is played on the keyboard. The exercise mode is a more structured experience where a teacher or instructor creates an exercise that the learner or student may attempt to complete and get real-time feedback on whether they are correct or not.
+
+The code is structured using a simple component-based model, where the components are reusable units of code that add behavior to the application and connect together in a consistent way. Components perform a similar function to that of controllers and views in the MVC triad.
+
+JS-based config files are used extensively to define general settings, keyboard shortcuts, and analysis functionality. Configuration files are stored in the "config" directory and accessed through the "Config" object which presents a simple interface to clients to retrieve config values. 
+
+### Event-based Architecture
+
+Events are emitted when a MIDI note is played on the keyboard, a key is clicked on the on-screen keyboard, a keyboard shortcut is triggered, a UI setting is changed, and in response to other actions. Every component inherits the ability to send and receive events. In fact, there are two ways to communicate with other components:
+
+1) Trigger/Bind events locally on the component itself
+2) Broadcast/Subscribe events globally
+
+The first option is for events that are more localized. Events that are considered "global" events and may be of interest to many components throughout the component hierarchy. These global events can be broadcasted using the second option, which means that any component can subscribe to that event.
+
+### Musical Analysis
 
 TODO
 
