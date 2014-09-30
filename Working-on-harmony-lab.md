@@ -1,7 +1,7 @@
 ## Basics
 
-- The app is written in Python and Javascript. Python on the backend (Django) and Javascript on the frontend.
-- The javascript is loosely organized into modules via [requirejs](http://requirejs.org/). 
+- The app is written in Python+Django and Javascript (no framework).
+- The javascript is loosely organized into custom modules via [requirejs](http://requirejs.org/). 
 - The [Vex Flow](http://www.vexflow.com/) javascript library is used *extensively* to render musical notation. **Important**:  the Vex Flow library has been [forked and modified](https://github.com/arthurian/vexflow) for this project in order to implement a number of features, but most importantly, the ability to set the color of individual notes and accidentals.
 - Depends on a browser plugin, [Jazz MIDI Plugin](http://jazz-soft.net/), to communicate with USB MIDI devices and provide a bridge to javascript.
 
