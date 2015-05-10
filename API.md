@@ -31,7 +31,7 @@
 **Response:**
 - An object containing the exercise data
 
-```PUT /exercise/:exercise_id```
+```PUT or POST /exercise/:exercise_id```
 
 **Request:**
 - Updates a single exercise
