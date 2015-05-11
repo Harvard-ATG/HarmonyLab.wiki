@@ -18,6 +18,7 @@
 - Parameters:
     - course_id (optional): filters the list to the course
     - group_name (optional): filters the list to the group name
+    - exercise_name (optional): filters the list to the exercise name
 
 **Response:**
 - An array of exercises
@@ -31,11 +32,14 @@
 **Response:**
 - An object containing the exercise data
 
-```PUT /exercise/:exercise_id```
+```PUT /exercise```
 
 **Request:**
 - Updates a single exercise
-- Parameters: None
+- Parameters:
+    - group_name (required)
+    - exercise_name (required)
+    - course_id (optional)
 
 **Response:**
 - An object containing the status, and exercise_data
