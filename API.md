@@ -23,15 +23,6 @@
 **Response:**
 - An array of exercises
 
-```GET /exercise/:exercise_id```
-
-**Request:**
-- Returns a single exercise
-- Parameters: None
-
-**Response:**
-- An object containing the exercise data
-
 ```PUT /exercise```
 
 **Request:**
