@@ -6,7 +6,7 @@
 - Creates a new exercise.
 - Parameters:
     - exercise_data (required): JSON containing exercise
-    - course_id (optional): the course to associate the exercise with
+    - course_id (required): the course to associate the exercise with
 
 **Response:**
 - An object containing status, exercise_id, exercise_url
@@ -30,7 +30,19 @@
 - Parameters:
     - group_name (required)
     - exercise_name (required)
-    - course_id (optional)
+    - course_id (required)
+
+**Response:**
+- An object containing the status, and exercise_data
+
+```DELETE /exercise```
+
+**Request:**
+- Deletes a single exercise
+- Parameters:
+    - group_name (required)
+    - exercise_name (required)
+    - course_id (required)
 
 **Response:**
 - An object containing the status, and exercise_data
